@@ -1,0 +1,64 @@
+body {
+  margin: 0; font-family: 'Poppins', sans-serif; background: #111; color: #fff; overflow: hidden;
+}
+.hidden { display: none; }
+
+.intro-screen {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: radial-gradient(circle at center, #222 0%, #000 100%);
+  animation: fadeOut 1s ease 2s forwards;
+}
+.intro-text {
+  font-size: 1.4rem; padding: 0 20px; text-align: center; opacity: 0; animation: fadeIn 2s ease forwards;
+}
+.neon-line {
+  width: 3px; height: 100%; background: linear-gradient(to top, #0ff, #f0f);
+  position: absolute; bottom: 0; animation: slideUp 2s ease forwards;
+}
+@keyframes slideUp { from { transform: translateY(100%);} to { transform: translateY(-100%);} }
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+@keyframes fadeOut { to {opacity:0; visibility:hidden;} }
+
+.main-screen {
+  display: flex; flex-direction: column; height: 100vh; justify-content: space-between; background: #000;
+}
+.toolbar {
+  text-align: center; background: #1a1a1a; padding: 10px; font-weight: bold; letter-spacing: 1px;
+}
+.hero-container {
+  flex: 1; position: relative; display: flex; align-items: center; justify-content: center;
+}
+.hero-container img {
+  max-height: 65vh; width: auto; border-radius: 10px; transition: transform 0.6s ease, opacity 0.6s ease;
+}
+#highlight {
+  position: absolute; bottom: 15%; left: 20%; transform: translateX(-50%);
+  animation: pulse 1s infinite alternate; text-align: center;
+}
+@keyframes pulse { from {opacity: 0.4;} to {opacity: 1;} }
+.hand {
+  width: 40px; height: 40px; background: url('hand.png') no-repeat center/contain;
+  margin: 0 auto; animation: handBounce 1.5s infinite;
+}
+@keyframes handBounce { 0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);} }
+.hint-text { font-size: 0.9rem; opacity: 0.8; }
+
+.thumbs {
+  display: flex; overflow-x: auto; padding: 10px; gap: 8px;
+}
+.thumbs img {
+  width: 70px; height: 70px; border-radius: 8px; object-fit: cover;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.thumbs img.active {
+  transform: scale(1.15);
+  box-shadow: 0 0 10px #0ff;
+}
+#cta {
+  background: linear-gradient(90deg,#00c6ff,#0072ff);
+  border: none; color: white; font-size: 1.1rem; padding: 10px;
+  margin: 10px; border-radius: 8px; cursor: pointer;
+  transition: transform 0.3s ease; font-weight: bold;
+}
+#cta:hover { transform: scale(1.05); }
